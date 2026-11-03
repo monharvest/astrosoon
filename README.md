@@ -145,6 +145,12 @@ To preview the build: `npm run preview`
 
 The build output includes inlined critical CSS and optimized images. Deploy the `dist/` folder to your hosting provider.
 
+The live site is the Cloudflare Pages project `astrosoon`, which deploys every push to `main` (including Decap CMS saves).
+
+### IndexNow (Bing)
+
+`.github/workflows/indexnow.yml` runs on every push to `main`: it builds the site before and after the push, and `scripts/indexnow.mjs` sends Bing the pages that were added, changed (title, description, canonical, or `<main>` text and links) or removed, once each one is live in its new form. Check the Actions tab if a page seems missing. The key is `public/<32-hex>.txt`, served at the site root; don't rename or delete it. `node scripts/indexnow.mjs /posts/<slug>/ …` submits pages by hand (`--dry-run` lists them without sending).
+
 ## VS Code Tasks
 
 This project includes VS Code tasks for easy development:
