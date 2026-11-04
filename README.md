@@ -145,7 +145,7 @@ To preview the build: `npm run preview`
 
 The build output includes inlined critical CSS and optimized images. Deploy the `dist/` folder to your hosting provider.
 
-The live site is the Cloudflare Pages project `astrosoon`, which deploys every push to `main` (including Decap CMS saves).
+The live site is the Cloudflare Worker `udaxgui` (static assets, `wrangler.jsonc`; it replaced the Cloudflare Pages project `astrosoon` on 2026-11-04). Workers Builds deploys every push to `main` (including Decap CMS saves) with `npm run build` and `npx wrangler deploy`. The build appends a 301 per page for the no-slash and `/index.html` forms (`scripts/write-slash-redirects.mjs`), because the Worker's own slash redirect is a temporary 307, and `public/_headers` keeps the defaults Pages added plus the zone's 4-hour cache (not for `sw.js`).
 
 ### IndexNow (Bing)
 
