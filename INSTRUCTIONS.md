@@ -1,5 +1,9 @@
 # Project Instructions
 
+## 0. Ubersuggest pre-write (required)
+
+Before drafting the next article, load Hermes skill `ubersuggest-seo-triage` and record a phrase that can rank (volume + SD). No Ubersuggest project — use `keyword_suggestions` then `keyword_overview` (en / 2840). No draft without that pass.
+
 ## 1. Prerequisites
 Ensure you have **Node.js** installed (version 22.12.0 or higher — required by Astro 7).
 
